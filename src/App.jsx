@@ -1,5 +1,5 @@
 //Packages
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 //Components & file
 import Header from './components/header/Header';
@@ -24,10 +24,26 @@ function App() {
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   //Store user created lists - Taskbar & ListHeaderLeft
-  const [userList, setUserList] = useState([]);
+  const [userList, setUserList] = useState(() => {
+    const saved = localStorage.getItem('userList');
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem('userList', JSON.stringify(userList));
+  }, [userList]);
+
 
   // Store System list data to make it changeable
-  const [systemList, setSystemList] = useState(list);
+  const [systemList, setSystemList] = useState(() => {
+    const saved = localStorage.getItem('systemList');
+    return saved ? JSON.parse(saved) : list;
+  });
+
+  useEffect(() => {
+    localStorage.setItem('systemList', JSON.stringify(systemList));
+  }, [systemList]);
+
 
   //Store both systemlist & userlist
   const allLists = [...systemList, ...userList];
@@ -36,6 +52,8 @@ function App() {
   const HandleCollapse = () => {
     isCollapsed == true ? setIsCollapsed(false) : setIsCollapsed(true);
   };
+
+
 
 
   return (

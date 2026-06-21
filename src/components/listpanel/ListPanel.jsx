@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import ListHeader from './listHeader/ListHeader'
 import TaskHeader from './taskHeader/TaskHeader';
@@ -13,7 +13,14 @@ function ListPanel(
         setIsTabActive,
         setSystemList }) {
 
-    const [viewType, setViewType] = useState("grid");
+    const [viewType, setViewType] = useState(() => {
+        const view = localStorage.getItem('viewType')
+        return view ? JSON.parse(view) : "grid";
+    });
+
+    useEffect(() => {
+        localStorage.setItem('viewType', JSON.stringify(viewType))
+    }, [viewType])
 
     return (
 
