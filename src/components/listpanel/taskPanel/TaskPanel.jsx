@@ -123,7 +123,7 @@ function TaskPanel({
                                         ToggleImportant={ToggleImportant}
                                         setSystemList={setSystemList}
                                         HandleCompletion={HandleCompletion} />
-                                    :
+                                    : 
                                     <TaskInList key={task.id}
                                         task={task}
                                         listId={list.id}

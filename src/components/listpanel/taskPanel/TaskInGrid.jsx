@@ -78,7 +78,7 @@ function Task({ task, listId, DeleteTask, ToggleImportant, HandleCompletion }) {
                 </button>
 
                 <button
-                    onClick={() => DeleteTask(task.id)}
+                    onClick={() => DeleteTask(task.id, listId)}
                     className='px-2 hover:outline-1 sm:hidden'
                 >
                     <img src={Delete} alt="" className='size-7' />
